@@ -3,7 +3,7 @@ class ProductsController < ApplicationController
   before_action :set_product, only: %i[ show edit update destroy ]
 
   def index
-    @products = Product.all
+    @products = Product.with_rich_text_description.with_attached_featured_image.order(:name)
   end
 
   def show
@@ -46,6 +46,6 @@ class ProductsController < ApplicationController
   end
 
   def product_params
-    params.expect(product: [ :name, :description, :featured_image, :inventory_count ])
+    params.expect(product: [ :name, :description, :featured_image, :inventory_count, :price, :price_unit ])
   end
 end

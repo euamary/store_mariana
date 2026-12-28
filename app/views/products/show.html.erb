@@ -11,6 +11,10 @@
 
   <div class="product-info">
     <h1><%= @product.name %></h1>
+    <% if @product.price %>
+      <p class="price"><%= price_in_reais @product %></p>
+    <% end %>
+
     <%= @product.description %>
 
     <%= render "inventory", product: @product %>

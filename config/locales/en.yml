@@ -39,6 +39,16 @@ en:
       success: "You are on the list!"
       invalid: "Please enter a valid e-mail."
   products:
+    units:
+      unit:
+        name: "Unit"
+        short: "each"
+      slice:
+        name: "Slice"
+        short: "slice"
+      kg:
+        name: "Kilo"
+        short: "kg"
     index:
       about_title: "About our sweets"
       band_title: "Sold out today?"
@@ -87,3 +97,5 @@ en:
         description: "Description"
         featured_image: "Featured image"
         inventory_count: "Stock quantity"
+        price: "Price (R$)"
+        price_unit: "Sold by"

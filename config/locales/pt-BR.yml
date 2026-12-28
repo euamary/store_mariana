@@ -10,6 +10,16 @@ pt-BR:
       success: "Você entrou na lista!"
       invalid: "Digite um e-mail válido."
   products:
+    units:
+      unit:
+        name: "Unidade"
+        short: "und"
+      slice:
+        name: "Fatia"
+        short: "fatia"
+      kg:
+        name: "Quilo"
+        short: "kg"
     index:
       about_title: "Sobre os nossos doces"
       band_title: "Seu doce esgotou?"
@@ -58,3 +68,5 @@ pt-BR:
         description: "Descrição"
         featured_image: "Imagem de destaque"
         inventory_count: "Quantidade em estoque"
+        price: "Preço (R$)"
+        price_unit: "Vendido por"
