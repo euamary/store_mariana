@@ -30,6 +30,7 @@
 en:
   hello: "Hello world"
   layout:
+    gallery: "Gallery"
     products: "Menu"
     tagline: "Home-made sweets, baked with love."
     home: "Home"
@@ -38,6 +39,10 @@ en:
     create:
       success: "You are on the list!"
       invalid: "Please enter a valid e-mail."
+  galleries:
+    show:
+      title: "Gallery"
+      empty: "No photos yet."
   products:
     units:
       unit:

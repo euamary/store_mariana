@@ -1,0 +1,19 @@
+<% content_for :title, t(".title") %>
+
+<div class="section-heading">
+  <%= render "shared/logo" %>
+  <h2><%= t ".title" %></h2>
+</div>
+
+<% if @products.empty? %>
+  <p class="gallery-empty"><%= t ".empty" %></p>
+<% end %>
+
+<div class="gallery-grid">
+  <% @products.each do |product| %>
+    <figure class="polaroid">
+      <%= image_tag product.featured_image, alt: "", loading: "lazy" %>
+      <figcaption><%= product.name %></figcaption>
+    </figure>
+  <% end %>
+</div>

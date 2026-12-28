@@ -1,6 +1,7 @@
 pt-BR:
   hello: "Olá mundo"
   layout:
+    gallery: "Galeria"
     products: "Cardápio"
     tagline: "Doces caseiros, feitos com carinho."
     home: "Início"
@@ -9,6 +10,10 @@ pt-BR:
     create:
       success: "Você entrou na lista!"
       invalid: "Digite um e-mail válido."
+  galleries:
+    show:
+      title: "Galeria"
+      empty: "Ainda não há fotos."
   products:
     units:
       unit:

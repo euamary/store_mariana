@@ -1,0 +1,50 @@
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+}
+
+.gallery-empty {
+    text-align: center;
+}
+
+.polaroid {
+    margin: 0;
+    padding: 12px 12px 14px;
+    text-align: center;
+    background-color: #fff;
+    box-shadow: 0 8px 18px rgba(95, 61, 66, 0.25);
+    transform: rotate(-3deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.polaroid figcaption {
+    margin-top: 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+}
+
+.polaroid:hover {
+    position: relative;
+    z-index: 1;
+    transform: scale(1.08) rotate(0deg);
+    box-shadow: 0 30px 28px rgba(95, 61, 66, 0.45);
+    filter: brightness(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .polaroid {
+        transition: none;
+    }
+}
