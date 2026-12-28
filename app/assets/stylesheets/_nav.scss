@@ -1,9 +1,10 @@
 .site-header {
-    position: relative;
-    z-index: 2;
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background-color: #f7f7f2;
     border-radius: 0 0 60px 60px;
-    box-shadow: 0 4px 0 rgba(95, 61, 66, 0.08);
+    filter: drop-shadow(0 4px 0 rgba(95, 61, 66, 0.12)) drop-shadow(0 10px 14px rgba(95, 61, 66, 0.28));
 }
 
 .site-nav {
@@ -47,20 +48,43 @@
 }
 
 .site-nav .brand {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 1.5rem;
-    margin-bottom: -2.5rem;
-    padding: 0 1.5rem 0.75rem;
+    display: block;
+    position: relative;
+    margin-bottom: -3.5rem;
+    padding: 0 0.75rem 0.25rem;
     background-color: #f7f7f2;
     border-radius: 0 0 50% 50%;
-    box-shadow: 0 4px 0 rgba(95, 61, 66, 0.08);
+}
+
+/* thin outline that starts inside the bar and follows the bottom of the logo */
+.site-nav .brand::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid rgba(95, 61, 66, 0.13);
+    border-radius: 50%;
+    /* the outline fades in just above the bottom line of the bar, as in the reference */
+    mask-image: linear-gradient(transparent 44%, #000 68%);
+    pointer-events: none;
 }
 
 .logo {
-    width: 48px;
-    height: 48px;
+    display: block;
+    margin: 0 auto;
+    width: 110px;
+    height: 110px;
+}
+
+.logo text {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 700;
+    fill: #fff;
+}
+
+.brand .logo {
+    width: 140px;
+    height: 140px;
 }
 
 /* chocolate base with pink icing melting over the top */

@@ -1,5 +1,8 @@
-<svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
-  <path d="M10 26h28l-4 18H14z" fill="#73c3ba"/>
-  <path d="M8 27c0-6 4-8 8-8 0-6 4-9 8-9s8 3 8 9c4 0 8 2 8 8z" fill="#fa6678"/>
-  <circle cx="24" cy="8" r="4" fill="#f69753"/>
+<% ribbon_id = "ribbon-#{SecureRandom.hex(4)}" %>
+<svg class="logo" viewBox="0 0 320 320" role="img" aria-label="Store Mariana">
+  <image href="<%= asset_path "logo.png" %>" width="320" height="320"/>
+  <path id="<%= ribbon_id %>" d="M 42 269 Q 160 209 278 269" fill="none"/>
+  <text>
+    <textPath href="#<%= ribbon_id %>" startOffset="50%" text-anchor="middle">Store Mariana</textPath>
+  </text>
 </svg>
