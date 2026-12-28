@@ -34,6 +34,10 @@ en:
     tagline: "Home-made sweets, baked with love."
     home: "Home"
     log_out: "Log out"
+  newsletter_subscribers:
+    create:
+      success: "You are on the list!"
+      invalid: "Please enter a valid e-mail."
   products:
     index:
       about_title: "About our sweets"

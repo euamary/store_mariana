@@ -5,6 +5,10 @@ pt-BR:
     tagline: "Doces caseiros, feitos com carinho."
     home: "Início"
     log_out: "Sair"
+  newsletter_subscribers:
+    create:
+      success: "Você entrou na lista!"
+      invalid: "Digite um e-mail válido."
   products:
     index:
       about_title: "Sobre os nossos doces"
