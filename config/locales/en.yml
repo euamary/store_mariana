@@ -30,10 +30,15 @@
 en:
   hello: "Hello world"
   layout:
+    products: "Products"
+    tagline: "Home-made sweets, baked with love."
     home: "Home"
     log_out: "Log out"
   products:
     index:
+      hero_text: "Pick a favourite and order yours."
+      hero_title: "Sweets made with love"
+      hero_button: "See our sweets"
       title: "Products"
       new_product: "New Product"
       login: "Login"
@@ -48,7 +53,13 @@ en:
     edit:
       title: "Edit Product"
       cancel: "Cancel"
+    inventory:
+      in_stock: "%{count} in stock"
+      out_of_stock: "Out of stock"
+      notify: "Email me when available."
+      submit: "Notify me"
     form:
+      cancel: "Cancel"
       create_submit: "Create Product"
       update_submit: "Update Product"
   activerecord:
@@ -57,3 +68,4 @@ en:
         name: "Name"
         description: "Description"
         featured_image: "Featured image"
+        inventory_count: "Stock quantity"

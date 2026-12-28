@@ -1,13 +1,13 @@
 <div class="stock-info">
   <% if product.inventory_count.positive? %>
-    <p class="in-stock"><%= product.inventory_count %> in stock</p>
+    <p class="in-stock"><%= t "products.inventory.in_stock", count: product.inventory_count %></p>
   <% else %>
-    <p class="out-of-stock">Out of stock</p>
-    <p>Email me when available.</p>
+    <p class="out-of-stock"><%= t "products.inventory.out_of_stock" %></p>
+    <p><%= t "products.inventory.notify" %></p>
 
     <%= form_with model: [ product, Subscriber.new ], html: { class: "subscribe-form" } do |form| %>
       <%= form.email_field :email, placeholder: "you@example.com", required: true %>
-      <%= form.submit "Submit", class: "btn btn-primary" %>
+      <%= form.submit t("products.inventory.submit"), class: "btn btn-primary" %>
     <% end %>
   <% end %>
 </div>

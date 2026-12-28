@@ -1,0 +1,74 @@
+.hero {
+    position: relative;
+    margin-top: -40px;
+    padding: 6rem 1.25rem 7rem;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(180deg, #fbc4cc 0%, var(--color-primary) 100%);
+}
+
+/* curve between the hero and the rest of the page */
+.hero::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -1px;
+    height: 70px;
+    background-color: var(--color-background);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    text-shadow: 2px 2px 0 var(--color-text);
+}
+
+.hero p {
+    font-size: 1.35rem;
+}
+
+.hero-photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.hero-photos img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid #fff;
+}
+
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 2.75rem;
+}
+
+.section-heading::after {
+    content: "";
+    width: 80px;
+    height: 2px;
+    margin-top: 0.75rem;
+    background-color: #ddd;
+}
+
+.section-actions {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+#products {
+    scroll-margin-top: 1rem;
+}

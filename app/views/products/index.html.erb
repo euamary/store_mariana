@@ -1,19 +1,47 @@
-<h1><%= t ".title" %></h1>
+<% featured = @products.select { |product| product.featured_image.attached? }.first(3) %>
 
-<%= link_to t(".new_product"), new_product_path, class: "btn btn-primary" if authenticated? %>
-<%= link_to t(".login"), new_session_path, class: "btn btn-secondary" unless authenticated? %>
+<% content_for :hero do %>
+  <section class="hero">
+    <h1><%= t "products.index.hero_title" %></h1>
+    <p><%= t "products.index.hero_text" %></p>
+    <%= link_to t("products.index.hero_button"), "#products", class: "btn btn-secondary btn-large" %>
 
-<div class="product-grid">
-  <% @products.each do |product| %>
-    <div class="card">
-      <%= link_to product_path(product.id) do %>
-        <% if product.featured_image.attached? %>
-          <%= image_tag product.featured_image %>
+    <div class="hero-photos">
+      <% featured.each do |product| %>
+        <%= link_to product_path(product) do %>
+          <%= image_tag product.featured_image, alt: product.name %>
         <% end %>
-        <div class="card-body">
-          <p class="card-title"><%= product.name %></p>
-        </div>
       <% end %>
     </div>
+  </section>
+<% end %>
+
+<section id="products">
+  <div class="section-heading">
+    <%= render "shared/logo" %>
+    <h2><%= t ".title" %></h2>
+  </div>
+
+  <% if authenticated? %>
+    <div class="section-actions">
+      <%= link_to t(".new_product"), new_product_path, class: "btn btn-primary" %>
+    </div>
   <% end %>
-</div>
+
+  <div class="product-grid">
+    <% @products.each do |product| %>
+      <div class="card">
+        <%= link_to product_path(product) do %>
+          <% if product.featured_image.attached? %>
+            <%= image_tag product.featured_image, alt: product.name %>
+          <% else %>
+            <div class="card-placeholder"><%= render "shared/logo" %></div>
+          <% end %>
+          <div class="card-body">
+            <p class="card-title"><%= product.name %></p>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>

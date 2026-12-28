@@ -20,7 +20,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Swash:wght@400;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
     
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
@@ -28,10 +28,29 @@
   </head>
 
   <body>
-    <nav>
-      <%= link_to t("layout.home"), root_path %>
-      <%= button_to t("layout.log_out"), session_path, method: :delete if authenticated? %>
-    </nav>
+    <header class="site-header">
+      <nav class="site-nav">
+        <div class="nav-side">
+          <%= link_to t("layout.home"), root_path %>
+          <%= link_to t("layout.products"), root_path(anchor: "products") %>
+        </div>
+
+        <%= link_to root_path, class: "brand" do %>
+          <%= render "shared/logo" %>
+          <span>Store Mariana</span>
+        <% end %>
+
+        <div class="nav-side nav-side-end">
+          <% if authenticated? %>
+            <%= button_to t("layout.log_out"), session_path, method: :delete %>
+          <% else %>
+            <%= link_to t("products.index.login"), new_session_path %>
+          <% end %>
+        </div>
+      </nav>
+    </header>
+
+    <%= yield :hero %>
 
     <main>
       <% if flash[:notice] %>
@@ -43,6 +62,11 @@
       
       <%= yield %>
     </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">Store Mariana</p>
+      <p><%= t("layout.tagline") %></p>
+    </footer>
   </body>
 
 </html>

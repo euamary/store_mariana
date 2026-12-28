@@ -1,10 +1,15 @@
 pt-BR:
   hello: "Olá mundo"
   layout:
+    products: "Produtos"
+    tagline: "Doces caseiros, feitos com carinho."
     home: "Início"
     log_out: "Sair"
   products:
     index:
+      hero_text: "Escolha o seu favorito e peça já."
+      hero_title: "Doces feitos com carinho"
+      hero_button: "Ver os doces"
       title: "Produtos"
       new_product: "Novo produto"
       login: "Entrar"
@@ -19,7 +24,13 @@ pt-BR:
     edit:
       title: "Editar produto"
       cancel: "Cancelar"
+    inventory:
+      in_stock: "%{count} em estoque"
+      out_of_stock: "Esgotado"
+      notify: "Me avise por e-mail quando voltar."
+      submit: "Avisar"
     form:
+      cancel: "Cancelar"
       create_submit: "Criar produto"
       update_submit: "Atualizar produto"
   activerecord:
@@ -28,3 +39,4 @@ pt-BR:
         name: "Nome"
         description: "Descrição"
         featured_image: "Imagem de destaque"
+        inventory_count: "Quantidade em estoque"

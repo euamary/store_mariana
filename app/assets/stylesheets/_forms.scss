@@ -7,7 +7,7 @@
 }
 
 .form-card {
-    background-color: var(--color-surface);
+    background-color: var(--color-blush);
     border-radius: var(--radius);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     padding: 1.5rem;
@@ -22,18 +22,21 @@
     display: block;
     margin-bottom: 0.4rem;
     font-weight: 600;
-    color: var(--color-primary);
+    color: var(--color-text);
 }
 
 .form-card input[type="text"],
 .form-card input[type="email"],
 .form-card input[type="number"],
 .form-card input[type="file"],
+.form-card input[type="password"],
 .form-card textarea {
     width: 100%;
     max-width: 480px;
     padding: 0.5rem;
-    border: 1px solid #ddd;
+    border: 2px solid var(--color-accent);
+    background-color: #fff;
+    font-family: inherit;
     border-radius: var(--radius);
     box-sizing: border-box;
     font-size: 1rem;
@@ -41,4 +44,23 @@
 
 .form-card trix-editor {
     min-height: 120px;
+}
+
+.form-card trix-editor {
+    background-color: #fff;
+}
+
+.auth-card {
+    max-width: 420px;
+    margin: 1.5rem auto 0;
+    text-align: center;
+}
+
+.auth-card input[type="email"],
+.auth-card input[type="password"] {
+    margin-bottom: 1rem;
+}
+
+.auth-link {
+    text-align: center;
 }
