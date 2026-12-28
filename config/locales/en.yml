@@ -36,7 +36,21 @@ en:
     log_out: "Log out"
   products:
     index:
-      hero_text: "Pick a favourite and order yours."
+      about_title: "About our sweets"
+      band_title: "Sold out today?"
+      band_text: "Open the sweet and leave your e-mail. We will tell you when it is back."
+      gallery_title: "Gallery"
+      features:
+        homemade:
+          title: "Home-made"
+          text: "Sweets made with love."
+        restock:
+          title: "Restock alerts"
+          text: "Get an e-mail when a sweet is back."
+        bilingual:
+          title: "Two languages"
+          text: "Browse in English or Portuguese."
+      hero_text: "Pick your favourite."
       hero_title: "Sweets made with love"
       hero_button: "See our sweets"
       title: "Products"

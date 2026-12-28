@@ -2,19 +2,42 @@
 
 <% content_for :hero do %>
   <section class="hero">
-    <h1><%= t "products.index.hero_title" %></h1>
-    <p><%= t "products.index.hero_text" %></p>
-    <%= link_to t("products.index.hero_button"), "#products", class: "btn btn-secondary btn-large" %>
-
-    <div class="hero-photos">
+    <div class="hero-slides" aria-hidden="true">
       <% featured.each do |product| %>
-        <%= link_to product_path(product) do %>
-          <%= image_tag product.featured_image, alt: product.name %>
-        <% end %>
+        <%= image_tag product.featured_image, alt: "" %>
       <% end %>
+    </div>
+
+    <div class="hero-content">
+      <h1><%= t "products.index.hero_title" %></h1>
+      <p><%= t "products.index.hero_text" %></p>
+      <%= link_to t("products.index.hero_button"), "#products", class: "btn btn-secondary btn-large" %>
     </div>
   </section>
 <% end %>
+
+<section class="about">
+  <div class="section-heading">
+    <%= render "shared/logo" %>
+    <h2><%= t ".about_title" %></h2>
+  </div>
+
+  <div class="features">
+    <% %w[homemade restock bilingual].each do |feature| %>
+      <div class="feature">
+        <%= render "shared/logo" %>
+        <h3><%= t ".features.#{feature}.title" %></h3>
+        <p><%= t ".features.#{feature}.text" %></p>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section class="band">
+  <h2><%= t ".band_title" %></h2>
+  <p><%= t ".band_text" %></p>
+  <%= link_to t(".hero_button"), "#products", class: "btn btn-secondary" %>
+</section>
 
 <section id="products">
   <div class="section-heading">
@@ -45,3 +68,20 @@
     <% end %>
   </div>
 </section>
+
+<% if featured.any? %>
+  <section class="gallery">
+    <div class="section-heading">
+      <%= render "shared/logo" %>
+      <h2><%= t ".gallery_title" %></h2>
+    </div>
+
+    <div class="gallery-grid">
+      <% @products.select { |product| product.featured_image.attached? }.each do |product| %>
+        <%= link_to product_path(product) do %>
+          <%= image_tag product.featured_image, alt: product.name, loading: "lazy" %>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+<% end %>
