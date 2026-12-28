@@ -1,7 +1,7 @@
 pt-BR:
   hello: "Olá mundo"
   layout:
-    products: "Produtos"
+    products: "Cardápio"
     tagline: "Doces caseiros, feitos com carinho."
     home: "Início"
     log_out: "Sair"
@@ -22,9 +22,10 @@ pt-BR:
         short: "kg"
     index:
       about_title: "Sobre os nossos doces"
-      band_title: "Seu doce esgotou?"
-      band_text: "Abra o doce e deixe seu e-mail. A gente avisa quando ele voltar."
-      gallery_title: "Galeria"
+      newsletter_title: "Receba as novidades"
+      newsletter_text: "Deixe seu e-mail para saber das nossas novidades."
+      newsletter_placeholder: "Seu e-mail"
+      newsletter_submit: "Inscrever"
       features:
         homemade:
           title: "Caseiros"
@@ -38,7 +39,7 @@ pt-BR:
       hero_text: "Escolha o seu favorito."
       hero_title: "Doces feitos com carinho"
       hero_button: "Ver os doces"
-      title: "Produtos"
+      title: "Cardápio"
       new_product: "Novo produto"
       login: "Entrar"
     show:

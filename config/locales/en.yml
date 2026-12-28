@@ -30,7 +30,7 @@
 en:
   hello: "Hello world"
   layout:
-    products: "Products"
+    products: "Menu"
     tagline: "Home-made sweets, baked with love."
     home: "Home"
     log_out: "Log out"
@@ -51,9 +51,10 @@ en:
         short: "kg"
     index:
       about_title: "About our sweets"
-      band_title: "Sold out today?"
-      band_text: "Open the sweet and leave your e-mail. We will tell you when it is back."
-      gallery_title: "Gallery"
+      newsletter_title: "Join our newsletter"
+      newsletter_text: "Leave your e-mail to hear our news."
+      newsletter_placeholder: "Your e-mail"
+      newsletter_submit: "Subscribe"
       features:
         homemade:
           title: "Home-made"
@@ -67,7 +68,7 @@ en:
       hero_text: "Pick your favourite."
       hero_title: "Sweets made with love"
       hero_button: "See our sweets"
-      title: "Products"
+      title: "Menu"
       new_product: "New Product"
       login: "Login"
     show:

@@ -47,7 +47,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(95, 61, 66, 0.25), rgba(250, 102, 120, 0.55));
+    background: linear-gradient(180deg, rgba(95, 61, 66, 0.25), rgba(231, 122, 159, 0.55));
 }
 
 .hero-content {
@@ -115,7 +115,7 @@
 }
 
 #products {
-    scroll-margin-top: 1rem;
+    scroll-margin-top: 11rem;
 }
 
 .about {
@@ -142,13 +142,30 @@
     margin: 0;
 }
 
-/* pink strip that goes from one side of the screen to the other */
+/* pink strip that goes from one side of the screen to the other,
+   with the cupcake leaking out above and below it */
 .band {
     margin: 0 calc(50% - 50vw) 4rem;
-    padding: 3rem 1.25rem;
-    text-align: center;
+    padding: 0 1.25rem 120px;
+    background: url("doodles.svg") left bottom repeat-x;
+}
+
+.band-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem 5rem;
+    margin: 0 -1.25rem;
+    padding: 2rem 1.25rem;
     color: #fff;
-    background-color: var(--color-primary);
+    background: url("sprinkles.svg") repeat, var(--color-primary);
+}
+
+.cupcake {
+    width: min(300px, 80%);
+    margin: -5rem 0 -6rem;
+    filter: drop-shadow(0 24px 24px rgba(95, 61, 66, 0.6));
 }
 
 .band h2 {
@@ -156,20 +173,34 @@
     font-size: 2.25rem;
 }
 
-.gallery {
-    margin-top: 4rem;
+.newsletter-form {
+    display: flex;
 }
 
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 0.75rem;
-    margin-top: 2rem;
+.newsletter-form input[type="email"] {
+    width: min(360px, 55vw);
+    padding: 0.75rem 1.25rem;
+    font: inherit;
+    border: 2px solid var(--color-accent);
+    border-radius: 12px 0 0 12px;
 }
 
-.gallery-grid img {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--radius);
+.newsletter-form .btn {
+    border-radius: 0 999px 999px 0;
+}
+
+/* highlight when the mouse is over the cupcake */
+.cupcake {
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.cupcake:hover {
+    transform: scale(1.08) rotate(-4deg);
+    filter: drop-shadow(0 30px 28px rgba(95, 61, 66, 0.65)) brightness(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cupcake {
+        transition: none;
+    }
 }
